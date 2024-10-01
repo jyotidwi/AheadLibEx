@@ -1,18 +1,18 @@
 ﻿
-// AheadLibEx.h: PROJECT_NAME 应用程序的主头文件
+// AheadLibEx.h: Main header file for the PROJECT_NAME application
 //
 
 #pragma once
 
 #ifndef __AFXWIN_H__
-	#error "在包含此文件之前包含 'pch.h' 以生成 PCH"
+	#error "Include 'pch.h' before including this file to build PCH"
 #endif
 
-#include "resource.h"		// 主符号
+#include "resource.h" // Main symbols
 
 
 // CAheadLibExApp:
-// 有关此类的实现，请参阅 AheadLibEx.cpp
+// See AheadLibEx.cpp for the implementation of this class
 //
 
 class CAheadLibExApp : public CWinApp
@@ -20,11 +20,11 @@ class CAheadLibExApp : public CWinApp
 public:
 	CAheadLibExApp();
 
-// 重写
+// Rewrite
 public:
 	virtual BOOL InitInstance();
 
-// 实现
+// accomplish
 
 	DECLARE_MESSAGE_MAP()
 };

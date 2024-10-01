@@ -1,5 +1,5 @@
 ﻿
-// AheadLibExDlg.h: 头文件
+// AheadLibExDlg.h: header file
 //
 
 #pragma once
@@ -14,25 +14,25 @@ typedef struct _EXPORT_FUNCTION
 	DWORD NameRVA;
 	CString Name;
 
-	IMAGE_SECTION_HEADER secInfo; //区段信息
+	IMAGE_SECTION_HEADER secInfo; //Section information
 
 	BOOL isUnkown;
-	BOOL isFunc; //是否是函数
-	BOOL isTranFunc; //是否是中转导出表
-	BOOL isData; //是否是数据
-	ULONG isDataCount; //导出数据大小，每一个指针当一个计数 
-	CString TranName; //中转导出表名称
+	BOOL isFunc; //Is it a function?
+	BOOL isTranFunc; //Is it a transit export table?
+	BOOL isData; //Is it data?
+	ULONG isDataCount; //Export data size, each pointer is a count
+	CString TranName; //Transit export table name
 
 }EXPORT_FUNCTION, * PEXPORT_FUNCTION;
 
-// CAheadLibExDlg 对话框
+// CAheadLibExDlg dialog box
 class CAheadLibExDlg : public CDialog
 {
-// 构造
+// Construction
 public:
-	CAheadLibExDlg(CWnd* pParent = nullptr);	// 标准构造函数
+	CAheadLibExDlg(CWnd* pParent = nullptr); // Standard constructor
 
-// 对话框数据
+// Dialog box data
 #ifdef AFX_DESIGN_TIME
 	enum { IDD = IDD_AHEADLIBEX_DIALOG };
 #endif
@@ -41,11 +41,11 @@ public:
 	virtual void DoDataExchange(CDataExchange* pDX);	// DDX/DDV 支持
 
 
-// 实现
+// accomplish
 protected:
 	HICON m_hIcon;
 
-	// 生成的消息映射函数
+	//Generated message mapping function
 	virtual BOOL OnInitDialog();
 	afx_msg void OnSysCommand(UINT nID, LPARAM lParam);
 	afx_msg void OnPaint();

@@ -1,5 +1,5 @@
 ﻿
-// AheadLibExDlg.cpp: 实现文件
+// AheadLibExDlg.cpp: implementation file
 //
 
 #include "pch.h"
@@ -14,14 +14,14 @@
 #endif
 
 
-// 用于应用程序“关于”菜单项的 CAboutDlg 对话框
+// CAboutDlg dialog box for the application's "About" menu item
 
 class CAboutDlg : public CDialog
 {
 public:
     CAboutDlg();
 
-    // 对话框数据
+    // Dialog box data
 #ifdef AFX_DESIGN_TIME
     enum { IDD = IDD_ABOUTBOX };
 #endif
@@ -29,7 +29,7 @@ public:
 protected:
     virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV 支持
 
-    // 实现
+    // accomplish
 protected:
     DECLARE_MESSAGE_MAP()
 };
@@ -47,7 +47,7 @@ BEGIN_MESSAGE_MAP(CAboutDlg, CDialog)
 END_MESSAGE_MAP()
 
 
-// CAheadLibExDlg 对话框
+// CAheadLibExDlg dialog box
 
 
 
@@ -85,7 +85,7 @@ END_MESSAGE_MAP()
 
 
 /*
- *	安全取得系统真实信息
+ * Safely obtain real system information
  */
 VOID SafeGetNativeSystemInfo(__out LPSYSTEM_INFO lpSystemInfo)
 {
@@ -105,7 +105,7 @@ VOID SafeGetNativeSystemInfo(__out LPSYSTEM_INFO lpSystemInfo)
 }
 
 /**
- * 获取系统位数
+ * Get the system bit number
  */
 BOOL IsArch64()
 {
@@ -120,15 +120,15 @@ BOOL IsArch64()
     return FALSE;
 }
 
-// CAheadLibExDlg 消息处理程序
+// CAheadLibExDlg message handler
 
 BOOL CAheadLibExDlg::OnInitDialog()
 {
     CDialog::OnInitDialog();
 
-    // 将“关于...”菜单项添加到系统菜单中。
+    // Add an "About..." menu item to the system menu.
 
-    // IDM_ABOUTBOX 必须在系统命令范围内。
+    // IDM_ABOUTBOX must be in the system command scope.
     ASSERT((IDM_ABOUTBOX & 0xFFF0) == IDM_ABOUTBOX);
     ASSERT(IDM_ABOUTBOX < 0xF000);
 
@@ -146,26 +146,26 @@ BOOL CAheadLibExDlg::OnInitDialog()
         }
     }
 
-    // 设置此对话框的图标。  当应用程序主窗口不是对话框时，框架将自动
-    //  执行此操作
-    SetIcon(m_hIcon, TRUE);			// 设置大图标
-    SetIcon(m_hIcon, FALSE);		// 设置小图标
+    // Set the icon of this dialog box. When the application main window is not a dialog box, the framework will automatically
+    // Do this
+    SetIcon(m_hIcon, TRUE); // Set the large icon
+    SetIcon(m_hIcon, FALSE); // Set small icon
 
-    // TODO: 在此添加额外的初始化代码
+    // TODO: Add additional initialization code here
 
-    //检测是否是x64位系统。
+    // Check if it is an x64 system.
 
     m_bIsWow64 = IsArch64();
 
-    //初始化标题
+    // Initialize title
     SetWindowText(STR_PROC_TITLE);
 
-    //初始化Radio控件
+    //Initialize the Radio control
     ((CButton*)GetDlgItem(IDC_RADIO_CPP))->SetCheck(true);
     m_editOutputProject.EnableWindow(false);
     GetDlgItem(IDC_BUTTON_OUTPUTPROJECT)->EnableWindow(false);
 
-    //初始化欢迎信息
+    // Initialize the welcome message
 
     CString strWelcome;
     strWelcome += _T("------------------------------------------------------------------------\r\n");
@@ -177,7 +177,7 @@ BOOL CAheadLibExDlg::OnInitDialog()
     strWelcome += _T("Based on xjun's AheadLib-x86-x64(https://github.com/strivexjun/AheadLib-x86-x64) \r\n");
     strWelcome += _T("------------------------------------------------------------------------\r\n");
     m_editInfo.SetWindowText(strWelcome);
-    return TRUE;  // 除非将焦点设置到控件，否则返回 TRUE
+    return TRUE; // Returns TRUE unless the focus is set to the control
 }
 
 void CAheadLibExDlg::OnSysCommand(UINT nID, LPARAM lParam)
@@ -193,19 +193,19 @@ void CAheadLibExDlg::OnSysCommand(UINT nID, LPARAM lParam)
     }
 }
 
-// 如果向对话框添加最小化按钮，则需要下面的代码
-//  来绘制该图标。  对于使用文档/视图模型的 MFC 应用程序，
-//  这将由框架自动完成。
+// If you add a minimize button to the dialog box, you need the following code
+// to draw the icon. For MFC applications using the document/view model,
+// This will be done automatically by the framework.
 
 void CAheadLibExDlg::OnPaint()
 {
     if (IsIconic())
     {
-        CPaintDC dc(this); // 用于绘制的设备上下文
+        CPaintDC dc(this); //Device context for drawing
 
         SendMessage(WM_ICONERASEBKGND, reinterpret_cast<WPARAM>(dc.GetSafeHdc()), 0);
 
-        // 使图标在工作区矩形中居中
+        // Center the icon in the client rectangle
         int cxIcon = GetSystemMetrics(SM_CXICON);
         int cyIcon = GetSystemMetrics(SM_CYICON);
         CRect rect;
@@ -213,7 +213,7 @@ void CAheadLibExDlg::OnPaint()
         int x = (rect.Width() - cxIcon + 1) / 2;
         int y = (rect.Height() - cyIcon + 1) / 2;
 
-        // 绘制图标
+        // Draw the icon
         dc.DrawIcon(x, y, m_hIcon);
     }
     else
@@ -222,8 +222,8 @@ void CAheadLibExDlg::OnPaint()
     }
 }
 
-//当用户拖动最小化窗口时系统调用此函数取得光标
-//显示。
+//When the user drags the minimized window, the system calls this function to get the cursor
+//show.
 HCURSOR CAheadLibExDlg::OnQueryDragIcon()
 {
     return static_cast<HCURSOR>(m_hIcon);
@@ -233,7 +233,7 @@ HCURSOR CAheadLibExDlg::OnQueryDragIcon()
 
 void CAheadLibExDlg::OnBnClickedButtonInputfile()
 {
-    // TODO: 在此添加控件通知处理程序代码
+    // TODO: Add control notification handler code here
 
     TCHAR wszFilter[] = _T("Dynamic Link Library(*.dll)|*.dll|All Files(*.*)|*.*||");
     CFileDialog dlgFile(TRUE, _T("dll"), NULL, 0, wszFilter, this);
@@ -252,7 +252,7 @@ void CAheadLibExDlg::OnBnClickedButtonInputfile()
 
 void CAheadLibExDlg::OnBnClickedButtonOutputfile()
 {
-    // TODO: 在此添加控件通知处理程序代码
+    // TODO: Add control notification handler code here
 
     TCHAR wszFilter[] = _T("C++ Source(*.cpp)|*.cpp|All Files(*.*)|*.*||");
     CString str;
@@ -271,7 +271,7 @@ void CAheadLibExDlg::OnBnClickedButtonOutputfile()
 
 void CAheadLibExDlg::OnDropFiles(HDROP hDropInfo)
 {
-    // TODO: 在此添加消息处理程序代码和/或调用默认值
+    // TODO: Add message handler code and/or call default values ​​here
 
     TCHAR szFilePath[MAX_PATH];
 
@@ -355,7 +355,7 @@ void CAheadLibExDlg::OnAnalyzeFile()
     CString strFileInfo;
 
 
-    //LoadLibraryEx加载DLL之后，返回指针并不指向模块起始地址
+    //After LoadLibraryEx loads the DLL, the return pointer does not point to the module start address
 
     m_hDll = reinterpret_cast<HMODULE>(reinterpret_cast<ULONG_PTR>(m_hDll) & 0xfffffff0);
     pDosHdr = reinterpret_cast<PIMAGE_DOS_HEADER>(m_hDll);
@@ -416,7 +416,7 @@ void CAheadLibExDlg::OnAnalyzeFile()
     pSectionHdr = m_bIsx64 ? IMAGE_FIRST_SECTION(pNtHdr64) : IMAGE_FIRST_SECTION(pNtHdr);
 
     /*
-    * 获取Section
+    * Get Section
     */
     m_vecSectionHdrs.clear();
 
@@ -429,7 +429,7 @@ void CAheadLibExDlg::OnAnalyzeFile()
     }
 
     /*
-    * 获取 Export Table
+    * Get Export Table
     */
 
     PIMAGE_EXPORT_DIRECTORY pExports;
@@ -467,24 +467,24 @@ void CAheadLibExDlg::OnAnalyzeFile()
     for (DWORD Index = 0; Index < pExports->NumberOfFunctions; Index++)
     {
         /*
-        * 初始化结构体 默认以序号导出
+        * Initialization structures are exported by serial number by default
         */
 
         exFunc->isOrd = TRUE;
         exFunc->Ordinal = pExports->Base + Index;
-        exFunc->FunctionRVA = pFunc[Index];
+        exFunc->RVA Function = pFunc[Index];
         exFunc->NameOrdinal = 0;
         exFunc->NameRVA = 0;
         exFunc->Name = _T("N/A");
         ZeroMemory(&exFunc->secInfo, sizeof(IMAGE_SECTION_HEADER));
-        exFunc->isUnkown = FALSE;
+        exFunc->isUnknown = FALSE;
         exFunc->isFunc = FALSE;
         exFunc->isTranFunc = FALSE;
         exFunc->isData = FALSE;
         exFunc->isDataCount = 0;
 
         /*
-        * 过滤无效的RVA
+        * Filter invalid RVA
         */
 
         if (exFunc->FunctionRVA == 0)
@@ -496,7 +496,7 @@ void CAheadLibExDlg::OnAnalyzeFile()
         for (DWORD i = 0; i < pExports->NumberOfNames; i++)
         {
             /*
-            * 遍历并保存以名称导出的函数
+            * Traverse and save functions exported by name
             */
 
             if (LOWORD(Index) == *ordName)
@@ -513,7 +513,7 @@ void CAheadLibExDlg::OnAnalyzeFile()
         }
 
         /*
-        * 定位导出表函数是否是 函数 或 数据 或 中转导出表
+        * Locate whether the export table function is a function or data or a transit export table
         */
 
         exFunc->isUnkown = TRUE;
@@ -528,17 +528,17 @@ void CAheadLibExDlg::OnAnalyzeFile()
                 if (sec.Characteristics & IMAGE_SCN_MEM_EXECUTE)
                 {
                     /*
-                    * 可运行不可写 代码区段
+                    * Runnable non-writable code section
                     */
                     exFunc->isFunc = TRUE;
-                    exFunc->isUnkown = FALSE;
+                    exFunc->isUnknown = FALSE;
                     break;
                 }
                 if ((sec.Characteristics & IMAGE_SCN_MEM_READ) &&
                     !(sec.Characteristics & IMAGE_SCN_MEM_WRITE))
                 {
                     /*
-                    * 可读不可写 .rdata 区段,一般都是中转导出表
+                    * Readable but not writable.rdata section, usually a transfer export table
                     */
 
                     char* nameTran = reinterpret_cast<char*>(reinterpret_cast<ULONG_PTR>(pDosHdr) + exFunc->FunctionRVA);
@@ -547,13 +547,13 @@ void CAheadLibExDlg::OnAnalyzeFile()
                         if (strstr(nameTran, ".") != NULL)
                         {
                             exFunc->isTranFunc = TRUE;
-                            exFunc->isUnkown = FALSE;
+                            exFunc->isUnknown = FALSE;
                             exFunc->TranName = (WCHAR*)CA2W(reinterpret_cast<LPCSTR>(nameTran));
                         }
                         else
                         {
                             /*
-                            * 无法识别的函数
+                            * Unrecognized function
                             */
                             strError.Format(_T(
                                 "Unknown .rdata section data! continue?\r\n"
@@ -586,13 +586,13 @@ void CAheadLibExDlg::OnAnalyzeFile()
                     !(sec.Characteristics & IMAGE_SCN_MEM_EXECUTE))
                 {
                     /*
-                    * 可读可写不可运行，数据区段
+                    * Readable and writable, not executable, data segment
                     */
                     exFunc->isData = TRUE;
-                    exFunc->isUnkown = FALSE;
+                    exFunc->isUnknown = FALSE;
 
                     /*
-                    * 探测数据区段的大小
+                    * The size of the detection data segment
                     */
 
                     if (m_bIsx64)
@@ -680,7 +680,7 @@ void CAheadLibExDlg::OnAnalyzeFile()
 
 
     /*
-    * 显示文件信息到对话框
+    * Display file information in dialog box
     */
 
     switch (pNtHdr->FileHeader.Machine)
@@ -701,7 +701,7 @@ void CAheadLibExDlg::OnAnalyzeFile()
 
     tm t;
     errno_t er = localtime_s(&t, (const time_t*)&pNtHdr->FileHeader.TimeDateStamp);
-    if (er == 0)
+    if (is == 0)
     {
         wchar_t wszBuffer[32] = {};
         er = _tasctime_s(wszBuffer, 32, &t);
@@ -767,7 +767,7 @@ void CAheadLibExDlg::OnCreateCppSource(CString& strSource, CString& strAsmSource
             str.Format(_T("#pragma comment(linker, \"/EXPORT:%s=%s,@%d\")\r\n"),
                 ExportFunc.Name.GetString(), ExportFunc.TranName.GetString(), ExportFunc.Ordinal);
         }
-        else if (ExportFunc.isOrd) //序号
+        else if (ExportFunc.isOrd) //Serial number
         {
             if (m_bIsx64)
             {
@@ -781,7 +781,7 @@ void CAheadLibExDlg::OnCreateCppSource(CString& strSource, CString& strAsmSource
             }
 
         }
-        else //名称
+        else //Name
         {
             if (m_bIsx64)
             {
@@ -800,7 +800,7 @@ void CAheadLibExDlg::OnCreateCppSource(CString& strSource, CString& strAsmSource
 
     strSource += _T("\r\n");
 
-    //全局导出变量定义
+    //Global export variable definition
     for (auto ExportFunc : m_vecExportFunc)
     {
         if (ExportFunc.isTranFunc)
@@ -863,7 +863,7 @@ void CAheadLibExDlg::OnCreateCppSource(CString& strSource, CString& strAsmSource
     strSource += _T("\r\n");
 
     /*
-    * 其他代码
+    * Other codes
     */
     CString g_init;
 
@@ -875,7 +875,7 @@ void CAheadLibExDlg::OnCreateCppSource(CString& strSource, CString& strAsmSource
 
     strSource += g_GetAddress;
 
-    //生成Init函数代码
+    //Generate Init function code
     g_init = _T("BOOL WINAPI Init()\r\n{\r\n");
 
     for (auto ExportFunc : m_vecExportFunc)
@@ -925,7 +925,7 @@ void CAheadLibExDlg::OnCreateCppSource(CString& strSource, CString& strAsmSource
 
 
     /*
-    * 生成.asm
+    * Generate .asm
     */
 
     if (m_bIsx64)
@@ -1303,7 +1303,7 @@ void CAheadLibExDlg::OnCreateFilters(CString& strFilters)
 }
 void CAheadLibExDlg::OnBnClickedRadioCpp()
 {
-    // TODO: 在此添加控件通知处理程序代码
+    // TODO: Add control notification handler code here
     m_editOutputProject.EnableWindow(false);
     GetDlgItem(IDC_BUTTON_OUTPUTPROJECT)->EnableWindow(false);
 
@@ -1314,7 +1314,7 @@ void CAheadLibExDlg::OnBnClickedRadioCpp()
 
 void CAheadLibExDlg::OnBnClickedButtonOutputProject()
 {
-    // TODO: 在此添加控件通知处理程序代码
+    // TODO: Add control notification handler code here
     TCHAR wszDir[MAX_PATH] = {};
     BROWSEINFO bi;
     ITEMIDLIST* pItemIdList;
@@ -1363,7 +1363,7 @@ void CAheadLibExDlg::OnBnClickedButtonOutputProject()
 
 void CAheadLibExDlg::OnBnClickedRadioProject()
 {
-    // TODO: 在此添加控件通知处理程序代码
+    // TODO: Add control notification handler code here
 
     m_editOutputFile.EnableWindow(false);
     GetDlgItem(IDC_BUTTON_OUTPUTFILE)->EnableWindow(false);
@@ -1375,20 +1375,20 @@ void CAheadLibExDlg::OnBnClickedRadioProject()
 
 void CAheadLibExDlg::OnBnClickedOk()
 {
-    // TODO: 在此添加控件通知处理程序代码
+    // TODO: Add control notification handler code here
     //CDialog::OnOK();
 
 
 
     /*
-    * 不管三七二十一，初始化路径字符串
+    * Regardless, initialize the path string
     */
     m_editInputFile.GetWindowText(m_strFilePath);
     m_editOutputProject.GetWindowText(m_strProjectPath);
     m_strFileName = PathFindFileName(m_strFilePath);
 
     /*
-    * 初始化一些字符串
+    * Initialize some strings
     */
 
     m_strFileNameNOExtension = m_strFileName;
@@ -1400,7 +1400,7 @@ void CAheadLibExDlg::OnBnClickedOk()
 
 
     /*
-    * 判断参数是否合法
+    * Determine whether the parameters are legal
     */
     if (m_strFilePath.GetLength() <= 0)
     {
@@ -1410,7 +1410,7 @@ void CAheadLibExDlg::OnBnClickedOk()
 
 
     /*
-    * 生成文件
+    * Generate files
     */
 
 
@@ -1461,7 +1461,7 @@ void CAheadLibExDlg::OnBnClickedOk()
         }
 
     }
-    else   //生成项目文件
+    else //Generate project files
     {
         CString strSln;
         CString strSlnPath;
@@ -1502,14 +1502,14 @@ void CAheadLibExDlg::OnBnClickedOk()
         StrAsmPath += m_strFileNameNOExtension;
         StrAsmPath += _T("_jump.asm");
 
-        //检查路径是否为空
+        // Check if the path is empty
         if (m_strProjectPath.GetLength() <= 0)
         {
             AfxMessageBox(_T("Project path error!"), MB_ICONINFORMATION);
             return;
         }
 
-        CreateDirectory(m_strProjectPath, NULL); //直接创建项目根目录，Cfile.Open只能打开已存在的目录，防止手动编辑框修改目录导致的错误。
+        CreateDirectory(m_strProjectPath, NULL); //Directly create the project root directory. Cfile.Open can only open existing directories to prevent errors caused by manually modifying the directory in the edit box.
 
         OnCreateSln(strSln);
         OnCreateVcxproj(strVcxproj);

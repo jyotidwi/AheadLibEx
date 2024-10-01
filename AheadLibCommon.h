@@ -5,18 +5,18 @@
 #include <ImageHlp.h>
 #pragma comment(lib,"Dbghelp.lib")
 /***********************************************************************************************/
-/*常规字符串*/
-#define STR_AUTHOR_NAME			TEXT("i1tao")
-#define STR_EMAIL				TEXT("Email:lumosmagicb00m@gmail.com")
-#define STR_GITHUB_ADDRESS		TEXT("Github : https://github.com/i1tao/AheadLibEx")
-#define STR_BLOG				TEXT("Website : https://www.cnblogs.com/0xc5/")
-#define STR_51ASM				TEXT("        : https://www.51asm.com")
-#define STR_BUILD_VERSION		TEXT("1.3")
-#define STR_BUILD_DATE			TEXT(__DATE__)
-#define STR_BUILD_TIME			TEXT(__TIME__)
-#define STR_BUILD_DATE_TIME		TEXT(__DATE__) TEXT(" ") TEXT(__TIME__)
+/*Regular string*/
+#define STR_AUTHOR_NAME     TEXT("i1tao")
+#define STR_EMAIL       TEXT("Email:lumosmagicb00m@gmail.com")
+#define STR_GITHUB_ADDRESS    TEXT("Github : https://github.com/i1tao/AheadLibEx")
+#define STR_BLOG        TEXT("Website : https://www.cnblogs.com/0xc5/")
+#define STR_51ASM       TEXT("        : https://www.51asm.com")
+#define STR_BUILD_VERSION   TEXT("1.3")
+#define STR_BUILD_DATE      TEXT(__DATE__)
+#define STR_BUILD_TIME      TEXT(__TIME__)
+#define STR_BUILD_DATE_TIME   TEXT(__DATE__) TEXT(" ") TEXT(__TIME__)
 #define STR_PROC_TITLE          TEXT("AheadLibEx Ver:") STR_BUILD_VERSION TEXT(" Build: ") STR_BUILD_DATE
-#define STR_COPYRIGHT			TEXT("Copyright (C) 2023 ") STR_AUTHOR_NAME TEXT(" . All rights reserved.")
+#define STR_COPYRIGHT     TEXT("Copyright (C) 2023 ") STR_AUTHOR_NAME TEXT(" . All rights reserved.")
 /***********************************************************************************************/
 
 WCHAR* g_szCppHeader = LR"(
@@ -42,15 +42,15 @@ WCHAR* g_szAsmHeader = LR"(
 ; Github:https://github.com/i1tao/AheadLibEx
 ;
 ;
-; 把 .asm 文件添加到工程
-; 右键单击文件-属性-常规
-; 项类型:自定义生成工具
-; 从生成中排除:否
+; Add .asm files to the project
+; Right click the file - Properties - General
+; Item Type: Custom Build Tool
+; Exclude from build: No
 ;
-; 然后复制下面命令填入
-; 命令行: ml64 /Fo $(IntDir)%(fileName).obj /c /Cp %(fileName).asm
-; 输出: $(IntDir)%(fileName).obj;%(Outputs)
-; 链接对象: 是
+; Then copy the following command and fill it in
+; Command line: ml64 /Fo $(IntDir)%(fileName).obj /c /Cp %(fileName).asm
+; Output: $(IntDir)%(fileName).obj;%(Outputs)
+; Link object: yes
 ;
 ; Add the .asm file into your project.
 ; Right click file -> Properties -> General
@@ -69,10 +69,10 @@ static HMODULE g_OldModule = NULL;
 
 VOID WINAPI Free()
 {
-	if (g_OldModule)
-	{
-		FreeLibrary(g_OldModule);
-	}
+  if (g_OldModule)
+  {
+    FreeLibrary(g_OldModule);
+  }
 }
 
 )";
@@ -80,24 +80,24 @@ VOID WINAPI Free()
 WCHAR* g_GetAddress = LR"(
 FARPROC WINAPI GetAddress(PCSTR pszProcName)
 {
-	FARPROC fpAddress;
-	CHAR szProcName[64];
-	TCHAR tzTemp[MAX_PATH];
+  FARPROC fpAddress;
+  CHAR szProcName[64];
+  TCHAR tzTemp[MAX_PATH];
 
-	fpAddress = GetProcAddress(g_OldModule, pszProcName);
-	if (fpAddress == NULL)
-	{
-		if (HIWORD(pszProcName) == 0)
-		{
-			wsprintfA(szProcName, "#%d", pszProcName);
-			pszProcName = szProcName;
-		}
+  fpAddress = GetProcAddress(g_OldModule, pszProcName);
+  if (fpAddress == NULL)
+  {
+    if (HIWORD(pszProcName) == 0)
+    {
+      wsprintfA(szProcName, "#%d", pszProcName);
+      pszProcName = szProcName;
+    }
 
-		wsprintf(tzTemp, TEXT("无法找到函数 %hs,程序无法正常运行"), pszProcName);
-		MessageBox(NULL, tzTemp, TEXT("AheadLibEx"), MB_ICONSTOP);
-		ExitProcess(-2);
-	}
-	return fpAddress;
+    wsprintf(tzTemp, TEXT("Cannot find function %hs, the program cannot run normally"), pszProcName);
+    MessageBox(NULL, tzTemp, TEXT("AheadLibEx"), MB_ICONSTOP);
+    ExitProcess(-2);
+  }
+  return fpAddress;
 }
 
 )";
@@ -105,27 +105,27 @@ FARPROC WINAPI GetAddress(PCSTR pszProcName)
 WCHAR* g_Load = LR"(
 BOOL WINAPI Load()
 {
-	TCHAR tzPath[MAX_PATH];
-	TCHAR tzTemp[MAX_PATH * 2];
+  TCHAR tzPath[MAX_PATH];
+  TCHAR tzTemp[MAX_PATH * 2];
 
-	//
-	// 这里是否从系统目录或当前目录加载原始DLL
-	//
-	//GetModuleFileName(NULL,tzPath,MAX_PATH); //获取本目录下的
-	//PathRemoveFileSpec(tzPath);
+  //
+  // Whether to load the original DLL from the system directory or the current directory
+  //
+  //GetModuleFileName(NULL,tzPath,MAX_PATH); //Get the file in this directory
+  //PathRemoveFileSpec(tzPath);
 
-	GetSystemDirectory(tzPath, MAX_PATH); //默认获取系统目录的
+  GetSystemDirectory(tzPath, MAX_PATH); //Get the default system directory
 
-	lstrcat(tzPath, TEXT("\\AHEADLIB_XXXXXX.dll"));
+  lstrcat(tzPath, TEXT("\\AHEADLIB_XXXXXX.dll"));
 
-	g_OldModule = LoadLibrary(tzPath);
-	if (g_OldModule == NULL)
-	{
-		wsprintf(tzTemp, TEXT("无法找到模块 %s,程序无法正常运行"), tzPath);
-		MessageBox(NULL, tzTemp, TEXT("AheadLibEx"), MB_ICONSTOP);
-	}
+  g_OldModule = LoadLibrary(tzPath);
+  if (g_OldModule == NULL)
+  {
+    wsprintf(tzTemp, TEXT("Cannot find module %s, the program cannot run normally"), tzPath);
+    MessageBox(NULL, tzTemp, TEXT("AheadLibEx"), MB_ICONSTOP);
+  }
 
-	return (g_OldModule != NULL);
+  return (g_OldModule != NULL);
 
 }
 
@@ -134,20 +134,20 @@ BOOL WINAPI Load()
 WCHAR* g_ThreadProc = LR"(
 DWORD WINAPI ThreadProc(LPVOID lpThreadParameter)
 {
-	HANDLE hProcess;
+  HANDLE hProcess;
 
-	PVOID addr1 = reinterpret_cast<PVOID>(0x00401000);
-	BYTE data1[] = { 0x90, 0x90, 0x90, 0x90 };
+  PVOID addr1 = reinterpret_cast<PVOID>(0x00401000);
+  BYTE data1[] = { 0x90, 0x90, 0x90, 0x90 };
 
-	hProcess = OpenProcess(PROCESS_VM_OPERATION | PROCESS_VM_READ | PROCESS_VM_WRITE, FALSE, GetCurrentProcessId());
-	if (hProcess)
-	{
-		WriteProcessMemory(hProcess, addr1, data1, sizeof(data1), NULL);
+  hProcess = OpenProcess(PROCESS_VM_OPERATION | PROCESS_VM_READ | PROCESS_VM_WRITE, FALSE, GetCurrentProcessId());
+  if (hProcess)
+  {
+    WriteProcessMemory(hProcess, addr1, data1, sizeof(data1), NULL);
 
-		CloseHandle(hProcess);
-	}
+    CloseHandle(hProcess);
+  }
 
-	return 0;
+  return 0;
 }
 
 )";
@@ -155,36 +155,36 @@ DWORD WINAPI ThreadProc(LPVOID lpThreadParameter)
 WCHAR* g_Dllmain = LR"(
 BOOL APIENTRY DllMain(HMODULE hModule, DWORD dwReason, PVOID pvReserved)
 {
-	if (dwReason == DLL_PROCESS_ATTACH)
-	{
-		DisableThreadLibraryCalls(hModule);
+  if (dwReason == DLL_PROCESS_ATTACH)
+  {
+    DisableThreadLibraryCalls(hModule);
 
-		if (Load() && Init())
-		{
-			TCHAR szAppName[MAX_PATH] = TEXT("MyApp.exe");//请修改宿主进程名
-			TCHAR szCurName[MAX_PATH];
+    if (Load() && Init())
+    {
+      TCHAR szAppName[MAX_PATH] = TEXT("MyApp.exe"); //Please modify the host process name
+      TCHAR szCurName[MAX_PATH];
 
-			GetModuleFileName(NULL, szCurName, MAX_PATH);
-			PathStripPath(szCurName);
+      GetModuleFileName(NULL, szCurName, MAX_PATH);
+      PathStripPath(szCurName);
 
-			//是否判断宿主进程名
-			if (StrCmpI(szCurName, szAppName) == 0)
-			{
-				//启动补丁线程或者其他操作
-				HANDLE hThread = CreateThread(NULL, NULL, ThreadProc, NULL, NULL, NULL);
-				if (hThread)
-				{
-					CloseHandle(hThread);
-				}
-			}
-		}
-	}
-	else if (dwReason == DLL_PROCESS_DETACH)
-	{
-		Free();
-	}
+      //Whether to determine the host process name
+      if (StrCmpI(szCurName, szAppName) == 0)
+      {
+        //Start patch thread or other operations
+        HANDLE hThread = CreateThread(NULL, NULL, ThreadProc, NULL, NULL, NULL);
+        if (hThread)
+        {
+          CloseHandle(hThread);
+        }
+      }
+    }
+  }
+  else if (dwReason == DLL_PROCESS_DETACH)
+  {
+    Free();
+  }
 
-	return TRUE;
+  return TRUE;
 }
 
 )";
@@ -341,4 +341,3 @@ WCHAR* g_szVcxProjectEnd = LR"(
   </ImportGroup>
 </Project>
 )";
-
